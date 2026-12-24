@@ -1,8 +1,8 @@
 import mujoco
 import numpy as np
 
-from dume.commands import Command
 from dume.motion.policy import WalkingPolicy
+from dume.motion.steps import MotionQueue, MotionStep
 
 
 class G1:
@@ -17,11 +17,11 @@ class G1:
         self.data = mujoco.MjData(self.model)
         self.policy = policy
         self.target = policy.DEFAULT_POSE.copy()
-        self.command = np.array(Command.STOP.velocity)
+        self.queue = MotionQueue()
         self.steps = 0
 
-    def execute(self, command: Command) -> None:
-        self.command = np.array(command.velocity)
+    def execute(self, steps: list[MotionStep]) -> None:
+        self.queue.replace(steps)
 
     def step(self) -> None:
         qpos, qvel = self.data.qpos, self.data.qvel
@@ -30,4 +30,5 @@ class G1:
         self.steps += 1
 
         if self.steps % self.POLICY_INTERVAL == 0:
-            self.target = self.policy.target_pose(qpos, qvel, self.command, self.steps * self.TIMESTEP)
+            now = self.steps * self.TIMESTEP
+            self.target = self.policy.target_pose(qpos, qvel, self.queue.velocity(now), now)

@@ -1,7 +1,7 @@
 from collections.abc import Callable
 
-from dume.commands import Command
 from dume.intent.parser import IntentParser
+from dume.motion.steps import MotionStep
 from dume.speech.microphone import Microphone
 from dume.speech.transcriber import Transcriber
 
@@ -12,12 +12,12 @@ class VoicePipeline:
         self.transcriber = transcriber
         self.parser = parser
 
-    def run(self, execute: Callable[[Command], None]) -> None:
+    def run(self, execute: Callable[[list[MotionStep]], None]) -> None:
         while True:
             print("Listening...")
             text = self.transcriber.transcribe(self.microphone.record())
-            command = self.parser.parse(text)
-            print(f"{text!r} -> {command.name if command else None}")
+            steps = self.parser.parse(text)
+            print(f"{text!r} -> {steps}")
 
-            if command:
-                execute(command)
+            if steps:
+                execute(steps)
