@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Environment
+.venv/
+.env
+
+# macOS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# MuJoCo logs
+MUJOCO_LOG.TXT
+
+# Models and recordings
+/models/
+*.safetensors
+*.gguf
+*.wav
+outputs/
