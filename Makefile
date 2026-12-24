@@ -5,9 +5,8 @@ COMMIT := 276801e46c5d433564f24658bac64f254b7d2d4b
 .PHONY: walk
 
 walk: $(G1)/motion.pt
-	uv run mjpython -m dume.motion.walk
+	uv run mjpython -m dume
 
-# Fetched once, into a temporary clone that is deleted afterwards.
 $(G1)/motion.pt:
 	rm -rf .fetch $(G1)
 	git init -q .fetch
