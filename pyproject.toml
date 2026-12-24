@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "mink",
+    "mlx-lm>=0.32.2",
     "mlx-whisper>=0.4.3",
     "mujoco",
     "mujoco-menagerie>=2026.12.10",
