@@ -28,7 +28,7 @@ def listen_forever():
     from dume.speech.listen import record, transcribe
 
     while True:
-        input("Press Enter, then speak...")
+        print("Listening...")
         text = transcribe(record())
         action = parse(text)
         print(f"{text!r} -> {action}")
@@ -63,7 +63,16 @@ def main():
 
     threading.Thread(target=listen_forever, daemon=True).start()
 
-    with mujoco.viewer.launch_passive(model, data) as viewer:
+    with mujoco.viewer.launch_passive(
+        model, data, show_left_ui=False, show_right_ui=False
+    ) as viewer:
+        # Stand back and follow the robot's pelvis.
+        viewer.cam.type = mujoco.mjtCamera.mjCAMERA_TRACKING
+        viewer.cam.trackbodyid = model.body("pelvis").id
+        viewer.cam.distance = 3.5
+        viewer.cam.azimuth = 135
+        viewer.cam.elevation = -15
+
         while viewer.is_running():
             start = time.time()
             data.ctrl[:] = (target - data.qpos[7:]) * KP - data.qvel[6:] * KD
