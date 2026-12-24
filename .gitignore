@@ -20,6 +20,10 @@ dist/
 # MuJoCo logs
 MUJOCO_LOG.TXT
 
+# Downloaded by `make walk`
+/assets/
+/.fetch/
+
 # Models and recordings
 /models/
 *.safetensors
