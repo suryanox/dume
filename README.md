@@ -4,6 +4,6 @@ Simulated robot arm that takes spoken orders, built with MuJoCo and local speech
 ## Setup
 
     uv sync
-    uv run python -m mujoco.viewer --mjcf=assets/franka_emika_panda/scene.xml
+    uvx mujoco-menagerie view franka_emika_panda
 
-The Panda model in `assets/franka_emika_panda` comes from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) and keeps its own license.
+The Panda model comes from the [`mujoco-menagerie`](https://pypi.org/project/mujoco-menagerie/) package, which downloads it on first use. In code, `dume.sim.scene.load_spec()` returns the editable scene.

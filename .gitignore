@@ -5,6 +5,8 @@ __pycache__/
 build/
 dist/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
 # Environment
 .venv/
@@ -23,4 +25,5 @@ MUJOCO_LOG.TXT
 *.safetensors
 *.gguf
 *.wav
+!tests/**/*.wav
 outputs/

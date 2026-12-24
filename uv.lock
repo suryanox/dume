@@ -68,6 +68,7 @@ source = { editable = "." }
 dependencies = [
     { name = "mink" },
     { name = "mujoco" },
+    { name = "mujoco-menagerie" },
     { name = "numpy" },
 ]
 
@@ -80,6 +81,7 @@ dev = [
 requires-dist = [
     { name = "mink" },
     { name = "mujoco" },
+    { name = "mujoco-menagerie", specifier = ">=2026.12.10" },
     { name = "numpy" },
 ]
 
@@ -201,6 +203,18 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/d3/91/fa9d33e0004f25055a6ac1e77476a54d373594f162fe2dae7669ac0b15bd/mujoco_core-4.2.0-cp315-cp315t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:aa0d5cd94a575d256da741b29a43bccb20193f43fe72362fd8b4c43c01e9972a", size = 9487594, upload-time = "2026-12-16T20:12:07.615Z" },
     { url = "https://files.pythonhosted.org/packages/0b/c1/8e4fe5c48a90b78bc02dd732c086bfef88e1f4eb5a501915076b32538d6b/mujoco_core-4.2.0-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:3547bb8146a14eb2ec55af64e316fc3cd7c466800f8bfd5861ce345a16555445", size = 10141225, upload-time = "2026-12-16T20:12:09.916Z" },
     { url = "https://files.pythonhosted.org/packages/a5/86/354ef1bc6424b974b106c3fe124b6e7a63c2ddfda39cc50ab7b460373d18/mujoco_core-4.2.0-cp315-cp315t-win_amd64.whl", hash = "sha256:d0e3830a0096571f92d67daa5eec7778ac834cf02f7c6d9c4b891f460b0cd8d8", size = 9209637, upload-time = "2026-12-16T20:12:12.35Z" },
+]
+
+[[package]]
+name = "mujoco-menagerie"
+version = "2026.12.10"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "mujoco" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/48/cf/b584d431cf61f6b6b8e2339258872aa5bb82c73ca5a5bb4a60fa4f4ab3e6/mujoco_menagerie-2026.12.10.tar.gz", hash = "sha256:8938bc013c75b4a8a12e0a2f59c9911e6a2aff3c94792b4b77be103d3e60b7dd", size = 25913, upload-time = "2026-12-22T23:01:07.23Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0d/6e/6fe6162da411065848639d1b589375b5089e5c37cc2a606a1925ab97cae9/mujoco_menagerie-2026.12.10-py3-none-any.whl", hash = "sha256:09b42e11338278b0b520512ff17124fc728817a496165aa3f306178b83afafd0", size = 30520, upload-time = "2026-12-22T23:01:06.478Z" },
 ]
 
 [[package]]
