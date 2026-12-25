@@ -24,12 +24,16 @@ class Stage:
         self.model = self.dance.model
         self.data = mujoco.MjData(self.model)
         self.queue = MotionQueue()
+        self.caption = ("-", "listening")
         self.time = 0.0
         self.skill = "walk"
         self.active = Walker()
         self.yaw = 0.0
         self.shift = np.zeros(2)
         self._render()
+
+    def show(self, heard: str, action: str) -> None:
+        self.caption = (heard, action)
 
     def execute(self, steps: list[MotionStep]) -> None:
         self.queue.replace(steps)

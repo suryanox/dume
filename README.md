@@ -7,7 +7,12 @@ Simulated humanoid that takes spoken orders, built with MuJoCo and local speech 
 make run
 ```
 
-Then say "walk forward", "step left", "turn around", "dance" or "stop".
+Then say "walk forward", "step left", "turn around", "dance" or "stop" etc.
+
+
+## Demo
+
+![Demo](demo.gif)
 
 The first run downloads the G1 models and policies into `assets/`, which git ignores:
 

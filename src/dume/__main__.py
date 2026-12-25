@@ -14,7 +14,7 @@ from dume.speech.transcriber import Transcriber
 
 def listen(stage: Stage) -> None:
     pipeline = VoicePipeline(Microphone(), Transcriber(), IntentParser())
-    pipeline.run(stage.execute)
+    pipeline.run(stage.execute, stage.show)
 
 
 def follow(camera: mujoco.MjvCamera, body_id: int) -> None:
@@ -39,6 +39,13 @@ def main() -> None:
             start = time.time()
             with viewer.lock():
                 stage.step()
+            heard, action = stage.caption
+            viewer.set_texts((
+                mujoco.mjtFontScale.mjFONTSCALE_200,
+                mujoco.mjtGridPos.mjGRID_TOPLEFT,
+                "Heard\nAction",
+                f"{heard}\n{action}",
+            ))
             viewer.sync()
             time.sleep(max(0, TICK - (time.time() - start)))
 

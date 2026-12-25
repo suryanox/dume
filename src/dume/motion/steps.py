@@ -17,6 +17,19 @@ class MotionStep:
     def velocity(self) -> np.ndarray:
         return np.array([self.vx, self.vy, self.turn])
 
+    def __str__(self) -> str:
+        if self.skill == "dance":
+            name = "dance"
+        else:
+            moves = [
+                (self.vx, "forward", "back"),
+                (self.vy, "step left", "step right"),
+                (self.turn, "turn left", "turn right"),
+            ]
+            names = [positive if value > 0 else negative for value, positive, negative in moves if value]
+            name = " + ".join(names) or "stop"
+        return name if self.seconds is None else f"{name} {self.seconds:g}s"
+
 
 class MotionQueue:
     def __init__(self):
