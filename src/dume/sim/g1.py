@@ -2,33 +2,26 @@ import mujoco
 import numpy as np
 
 from dume.motion.policy import WalkingPolicy
-from dume.motion.steps import MotionQueue, MotionStep
 
 
-class G1:
+class Walker:
     TIMESTEP = 0.002
-    POLICY_INTERVAL = 10
+    SUBSTEPS = 10
     KP = np.array([100, 100, 100, 150, 40, 40] * 2)
     KD = np.array([2, 2, 2, 4, 2, 2] * 2)
 
-    def __init__(self, scene: str, policy: WalkingPolicy):
+    def __init__(self, scene: str = "assets/g1/scene.xml", policy: str = "assets/g1/motion.pt"):
         self.model = mujoco.MjModel.from_xml_path(scene)
         self.model.opt.timestep = self.TIMESTEP
         self.data = mujoco.MjData(self.model)
-        self.policy = policy
-        self.target = policy.DEFAULT_POSE.copy()
-        self.queue = MotionQueue()
-        self.steps = 0
+        self.policy = WalkingPolicy(policy)
+        self.target = self.policy.DEFAULT_POSE.copy()
+        self.time = 0.0
 
-    def execute(self, steps: list[MotionStep]) -> None:
-        self.queue.replace(steps)
-
-    def step(self) -> None:
+    def step(self, velocity: np.ndarray) -> None:
         qpos, qvel = self.data.qpos, self.data.qvel
-        self.data.ctrl[:] = (self.target - qpos[7:]) * self.KP - qvel[6:] * self.KD
-        mujoco.mj_step(self.model, self.data)
-        self.steps += 1
-
-        if self.steps % self.POLICY_INTERVAL == 0:
-            now = self.steps * self.TIMESTEP
-            self.target = self.policy.target_pose(qpos, qvel, self.queue.velocity(now), now)
+        for _ in range(self.SUBSTEPS):
+            self.data.ctrl[:] = (self.target - qpos[7:]) * self.KP - qvel[6:] * self.KD
+            mujoco.mj_step(self.model, self.data)
+        self.time += self.SUBSTEPS * self.TIMESTEP
+        self.target = self.policy.target_pose(qpos, qvel, velocity, self.time)

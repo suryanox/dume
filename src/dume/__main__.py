@@ -1,3 +1,4 @@
+import faulthandler
 import threading
 import time
 
@@ -5,16 +6,15 @@ import mujoco
 import mujoco.viewer
 
 from dume.intent.parser import IntentParser
-from dume.motion.policy import WalkingPolicy
 from dume.pipeline import VoicePipeline
-from dume.sim.g1 import G1
+from dume.sim.stage import TICK, Stage
 from dume.speech.microphone import Microphone
 from dume.speech.transcriber import Transcriber
 
 
-def listen(robot: G1) -> None:
+def listen(stage: Stage) -> None:
     pipeline = VoicePipeline(Microphone(), Transcriber(), IntentParser())
-    pipeline.run(robot.execute)
+    pipeline.run(stage.execute)
 
 
 def follow(camera: mujoco.MjvCamera, body_id: int) -> None:
@@ -26,19 +26,21 @@ def follow(camera: mujoco.MjvCamera, body_id: int) -> None:
 
 
 def main() -> None:
-    robot = G1("assets/g1/scene.xml", WalkingPolicy("assets/g1/motion.pt"))
-    threading.Thread(target=listen, args=(robot,), daemon=True).start()
+    faulthandler.enable()
+    stage = Stage()
+    threading.Thread(target=listen, args=(stage,), daemon=True).start()
 
     with mujoco.viewer.launch_passive(
-        robot.model, robot.data, show_left_ui=False, show_right_ui=False
+        stage.model, stage.data, show_left_ui=False, show_right_ui=False
     ) as viewer:
-        follow(viewer.cam, robot.model.body("pelvis").id)
+        follow(viewer.cam, stage.model.body("pelvis").id)
 
         while viewer.is_running():
             start = time.time()
-            robot.step()
+            with viewer.lock():
+                stage.step()
             viewer.sync()
-            time.sleep(max(0, robot.TIMESTEP - (time.time() - start)))
+            time.sleep(max(0, TICK - (time.time() - start)))
 
 
 if __name__ == "__main__":
