@@ -2,6 +2,7 @@ import gymnasium as gym
 import numpy as np
 from gymnasium import spaces
 
+from dume.envs.reward import reward
 from dume.sim.g1 import Walker
 from dume.sim.stage import TICK, rotate, yaw_of
 
@@ -52,19 +53,20 @@ class WalkToEnv(gym.Env):
         self.count += 1
 
         distance = self._distance()
-        reward = self.distance - distance - 0.01
+        progress = self.distance - distance
         self.distance = distance
 
         offsets = self.obstacles - self.walker.data.qpos[:2]
-        hit = bool(np.linalg.norm(offsets, axis=1).min() < HIT)
+        nearest = float(np.linalg.norm(offsets, axis=1).min())
+        hit = nearest < HIT
         fallen = bool(self.walker.data.qpos[2] < FALLEN)
         reached = distance < REACHED and not (hit or fallen)
-        reward += 10.0 * reached - 10.0 * (hit or fallen)
+        value = reward(progress, nearest, action, reached, hit, fallen)
 
         terminated = bool(reached or hit or fallen)
         truncated = self.count >= MAX_ACTIONS
         info = {"is_success": bool(reached), "hit": hit, "fallen": fallen}
-        return self._observe(), float(reward), terminated, truncated, info
+        return self._observe(), float(value), terminated, truncated, info
 
     def _distance(self) -> float:
         return float(np.linalg.norm(self.goal - self.walker.data.qpos[:2]))
