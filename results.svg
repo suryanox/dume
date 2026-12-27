@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222">
+<rect width="960" height="530" fill="#fff"/>
+<text x="480" y="32" text-anchor="middle" font-size="20" font-weight="bold">Reaching the target without hitting obstacles (success rate)</text>
+
+<g stroke="#e5e5e5">
+<path d="M60 110H940M60 190H940M60 270H940M60 350H940"/>
+</g>
+<path d="M60 430H940" stroke="#666"/>
+<path d="M345 60V475M690 60V475" stroke="#bbb" stroke-dasharray="4 4"/>
+<g text-anchor="end" fill="#666">
+<text x="52" y="114">100%</text><text x="52" y="194">75%</text><text x="52" y="274">50%</text><text x="52" y="354">25%</text><text x="52" y="434">0%</text>
+</g>
+
+<g text-anchor="middle" font-weight="bold">
+<text x="200" y="66">First tries (50 runs, 1 seed)</text>
+<text x="518" y="66">3-seed check (200 runs)</text>
+<text x="815" y="66">Loop again (200 new runs)</text>
+</g>
+
+<rect x="80" y="321.2" width="70" height="108.8" fill="#9aa0a6"/>
+<rect x="165" y="167.6" width="70" height="262.4" fill="#4c78a8"/>
+<rect x="250" y="129.2" width="70" height="300.8" fill="#f58518"/>
+<rect x="395" y="228.4" width="70" height="201.6" fill="#4c78a8"/>
+<rect x="490" y="241.2" width="70" height="188.8" fill="#f58518"/>
+<rect x="585" y="153.2" width="70" height="276.8" fill="#4c78a8"/>
+<rect x="730" y="147.8" width="70" height="282.2" fill="#4c78a8"/>
+<rect x="825" y="137.2" width="70" height="292.8" fill="#54a24b"/>
+
+<g text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">
+<text x="115" y="418">34%</text><text x="200" y="418">82%</text><text x="285" y="418">94%</text>
+<text x="430" y="418">63%</text><text x="525" y="418">59%</text><text x="620" y="418">86.5%</text>
+<text x="765" y="418">88.2%</text><text x="860" y="418">91.5%</text>
+</g>
+
+<g fill="#111" stroke="#fff" stroke-width="1.5">
+<circle cx="415" cy="202.8" r="5"/><circle cx="430" cy="249.2" r="5"/><circle cx="445" cy="230" r="5"/>
+<circle cx="510" cy="175.6" r="5"/><circle cx="525" cy="332.4" r="5"/><circle cx="540" cy="215.6" r="5"/>
+<circle cx="605" cy="142" r="5"/><circle cx="620" cy="132.4" r="5"/><circle cx="635" cy="185.2" r="5"/>
+</g>
+<text x="525" y="352" text-anchor="middle" fill="#fff" font-size="12">30.5%</text>
+
+<g fill="none" stroke="#d62728" stroke-width="2.5" stroke-dasharray="6 3">
+<ellipse cx="285" cy="129" rx="48" ry="17"/>
+<ellipse cx="620" cy="158" rx="50" ry="40"/>
+</g>
+<g text-anchor="middle" fill="#d62728" font-weight="bold">
+<text x="285" y="100">looked like a win</text>
+<text x="605" y="100" font-size="12">real gain: more training</text>
+<text x="525" y="128" font-size="12">did not hold</text>
+</g>
+<path d="M525 134V164" stroke="#d62728" stroke-width="2"/>
+<g text-anchor="middle" fill="#555">
+<text x="815" y="115">gap too small to count</text>
+<text x="115" y="450">Hand-written</text><text x="115" y="466">rule</text>
+<text x="200" y="450">PPO</text><text x="200" y="466">500k steps</text>
+<text x="285" y="450">Loop's pick</text><text x="285" y="466">500k steps</text>
+<text x="430" y="450">Original</text><text x="430" y="466">500k steps</text>
+<text x="525" y="450">Loop's pick</text><text x="525" y="466">500k steps</text>
+<text x="620" y="450">Original</text><text x="620" y="466">1M steps</text>
+<text x="765" y="450">Original</text><text x="765" y="466">1M steps</text>
+<text x="860" y="450">Loop's pick</text><text x="860" y="466">1M steps</text>
+</g>
+
+<rect x="100" y="495" width="14" height="14" fill="#9aa0a6"/><text x="120" y="507">Hand-written rule</text>
+<rect x="260" y="495" width="14" height="14" fill="#4c78a8"/><text x="280" y="507">Original reward</text>
+<rect x="405" y="495" width="14" height="14" fill="#f58518"/><text x="425" y="507">Higher reach bonus</text>
+<rect x="570" y="495" width="14" height="14" fill="#54a24b"/><text x="590" y="507">Higher time penalty</text>
+<circle cx="742" cy="502" r="5" fill="#111"/><text x="754" y="507">One training seed</text>
+</svg>
