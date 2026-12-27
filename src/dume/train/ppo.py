@@ -1,3 +1,5 @@
+import sys
+
 import torch
 from stable_baselines3 import PPO
 from stable_baselines3.common.env_util import make_vec_env
@@ -13,6 +15,8 @@ OUTPUT = "outputs/ppo_moving"
 
 
 def main() -> None:
+    output = sys.argv[1] if len(sys.argv) > 1 else OUTPUT
+    steps = int(sys.argv[2]) if len(sys.argv) > 2 else STEPS
     env = make_vec_env(
         WalkToEnv,
         n_envs=WORKERS,
@@ -30,8 +34,8 @@ def main() -> None:
         seed=0,
         verbose=1,
     )
-    model.learn(total_timesteps=STEPS)
-    model.save(OUTPUT)
+    model.learn(total_timesteps=steps)
+    model.save(output)
 
 
 if __name__ == "__main__":

@@ -11,10 +11,10 @@ from dume.sim.stage import TICK
 TEST_SEEDS = range(1000, 1050)
 
 
-def evaluate(policy: Callable[[np.ndarray], np.ndarray]) -> dict:
+def evaluate(policy: Callable[[np.ndarray], np.ndarray], seeds: range = TEST_SEEDS) -> dict:
     env = WalkToEnv()
-    times, falls, hits = [], 0, 0
-    for seed in TEST_SEEDS:
+    times, falls, hits, timeouts = [], 0, 0, 0
+    for seed in seeds:
         observation, _ = env.reset(seed=seed)
         done = False
         while not done:
@@ -25,11 +25,13 @@ def evaluate(policy: Callable[[np.ndarray], np.ndarray]) -> dict:
         else:
             falls += info["fallen"]
             hits += info["hit"]
+            timeouts += not terminated
 
     return {
-        "success_rate": len(times) / len(TEST_SEEDS),
-        "fall_rate": falls / len(TEST_SEEDS),
-        "hit_rate": hits / len(TEST_SEEDS),
+        "success_rate": len(times) / len(seeds),
+        "fall_rate": falls / len(seeds),
+        "hit_rate": hits / len(seeds),
+        "timeout_rate": timeouts / len(seeds),
         "mean_seconds": float(np.mean(times)) if times else None,
     }
 
