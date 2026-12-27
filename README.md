@@ -47,7 +47,7 @@ The 94% did not hold up as a reward improvement. See the 3-seed check below.
 
 ### Agent loop
 
-100 validation runs, one training seed per reward.
+100 validation runs, 500k training steps, one training seed per reward.
 
 | Reward tried | Success | Hit | Timeout | Verdict |
 |---|---|---|---|---|
@@ -65,13 +65,14 @@ The 94% did not hold up as a reward improvement. See the 3-seed check below.
 
 Rows marked `+` are changes on top of `reach_bonus` 15.
 
-### 3-seed check
+### 3-seed checks
 
-200 new runs, 500k training steps.
+200 new runs.
 
-| Reward | Seed 0 | Seed 1 | Seed 2 | Mean |
-|---|---|---|---|---|
-| Starting | 71% | 56.5% | 62.5% | 63% |
-| `reach_bonus` 15 | 79.5% | 30.5% | 67% | 59% |
+| Reward | Training steps | Seed 0 | Seed 1 | Seed 2 | Mean |
+|---|---|---|---|---|---|
+| Starting | 500k | 71% | 56.5% | 62.5% | 63% |
+| `reach_bonus` 15 | 500k | 79.5% | 30.5% | 67% | 59% |
+| Starting | 1M | 90% | 93% | 76.5% | 86.5% |
 
-No clear difference: the training seed changes the result more than the reward does. Judging rewards on one seed is not reliable.
+At 500k the training seed changes the result more than the reward does. Doubling the training steps raised success on every seed, though the seeds still differ by up to 16.5 points.

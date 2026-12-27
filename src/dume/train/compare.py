@@ -18,22 +18,25 @@ COMPARE_SEEDS = range(3000, 3200)
 
 
 def main() -> None:
-    rates = {name: [] for name in REWARDS}
+    steps = int(sys.argv[1]) if len(sys.argv) > 1 else STEPS
+    names = sys.argv[2:] or list(REWARDS)
+    rates = {name: [] for name in names}
     for seed in SEEDS:
-        for name, weights in REWARDS.items():
-            path = f"outputs/compare/{name}_seed{seed}"
-            print(f"training {name} seed {seed}", flush=True)
+        for name in names:
+            path = f"outputs/compare/{steps}/{name}_seed{seed}"
+            print(f"training {name} seed {seed} for {steps} steps", flush=True)
             subprocess.run(
-                [sys.executable, "-m", "dume.train.ppo", path, str(STEPS), str(seed)],
-                env=os.environ | {"DUME_REWARD": json.dumps(weights)},
+                [sys.executable, "-m", "dume.train.ppo", path, str(steps), str(seed)],
+                env=os.environ | {"DUME_REWARD": json.dumps(REWARDS[name])},
                 check=True,
                 stdout=subprocess.DEVNULL,
             )
             result = score(path, COMPARE_SEEDS)
             rates[name].append(result["success_rate"])
             print(name, seed, result, flush=True)
+            entry = {"reward": name, "seed": seed, "steps": steps, "result": result}
             with open("outputs/compare/log.jsonl", "a") as log:
-                log.write(json.dumps({"reward": name, "seed": seed, "result": result}) + "\n")
+                log.write(json.dumps(entry) + "\n")
 
     for name, values in rates.items():
         print(f"{name}: each {values}, mean {np.mean(values):.3f}")
