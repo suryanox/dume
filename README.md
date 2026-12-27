@@ -27,26 +27,27 @@ The robot learns to walk to a target without hitting obstacles. A PPO policy pic
 uv run python -m dume.train.ppo
 uv run python -m dume.train.evaluate outputs/ppo_moving
 uv run python -m dume.train.agent
+uv run python -m dume.train.compare
 uv run mjpython -m dume.train.watch outputs/ppo_moving
 ```
 
 ### Policy results
 
-50 fixed test runs, 500k training steps.
+50 fixed test runs, 500k training steps, one training seed.
 
 | Task | Controller | Success |
 |---|---|---|
 | 3 still obstacles | Scripted | 6% |
 | 3 still obstacles | PPO | 94% |
 | 3 moving obstacles | Scripted | 34% |
-| 3 moving obstacles | PPO | 82% |
-| 3 moving obstacles | PPO with the reward picked by the agent loop | 94% |
+| 3 moving obstacles | PPO, starting reward | 82% |
+| 3 moving obstacles | PPO, reward picked by the agent loop | 94% |
 
-The agent's reward raises `reach_bonus` from 10 to 15. Hits stayed at 4%, falls went from 2% to 0%, and mean time dropped from 11.6 s to 10.3 s.
+The 94% did not hold up as a reward improvement. See the 3-seed check below.
 
 ### Agent loop
 
-100 validation runs, so these numbers are not comparable with the table above.
+100 validation runs, one training seed per reward.
 
 | Reward tried | Success | Hit | Timeout | Verdict |
 |---|---|---|---|---|
@@ -64,4 +65,13 @@ The agent's reward raises `reach_bonus` from 10 to 15. Hits stayed at 4%, falls 
 
 Rows marked `+` are changes on top of `reach_bonus` 15.
 
-Each reward was trained with only one seed, so part of the gain may be luck.
+### 3-seed check
+
+200 new runs, 500k training steps.
+
+| Reward | Seed 0 | Seed 1 | Seed 2 | Mean |
+|---|---|---|---|---|
+| Starting | 71% | 56.5% | 62.5% | 63% |
+| `reach_bonus` 15 | 79.5% | 30.5% | 67% | 59% |
+
+No clear difference: the training seed changes the result more than the reward does. Judging rewards on one seed is not reliable.

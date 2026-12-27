@@ -17,10 +17,11 @@ OUTPUT = "outputs/ppo_moving"
 def main() -> None:
     output = sys.argv[1] if len(sys.argv) > 1 else OUTPUT
     steps = int(sys.argv[2]) if len(sys.argv) > 2 else STEPS
+    seed = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     env = make_vec_env(
         WalkToEnv,
         n_envs=WORKERS,
-        seed=0,
+        seed=seed * 100,
         vec_env_cls=SubprocVecEnv,
         monitor_kwargs={"info_keywords": ("is_success",)},
     )
@@ -31,7 +32,7 @@ def main() -> None:
         batch_size=256,
         ent_coef=0.005,
         device="cpu",
-        seed=0,
+        seed=seed,
         verbose=1,
     )
     model.learn(total_timesteps=steps)
