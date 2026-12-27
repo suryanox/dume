@@ -3,18 +3,24 @@ import math
 import os
 import subprocess
 import sys
+import time
 
+import numpy as np
 from mlx_lm import generate, load
 from mlx_lm.sample_utils import make_sampler
 from stable_baselines3 import PPO
 
 from dume.envs.reward import DEFAULTS
-from dume.train.evaluate import TEST_SEEDS, evaluate
+from dume.train.evaluate import evaluate
 
 MODEL = "mlx-community/Qwen3-4B-4bit"
-ROUNDS = 10
+ROUNDS = 5
 ATTEMPTS = 3
+STEPS = 1_000_000
+TRAINING_SEEDS = range(3)
 VALIDATION_SEEDS = range(2000, 2100)
+FINAL_SEEDS = range(4000, 4200)
+RATES = ("success_rate", "hit_rate", "fall_rate", "timeout_rate")
 BOUNDS = {
     "time_penalty": (0.0, 0.1),
     "reach_bonus": (5.0, 30.0),
@@ -43,18 +49,31 @@ It is the {meaning}. Allowed range: {low} to {high}. Current value: {current}.
 Reply with only JSON, like {{"value": <number>}}"""
 
 
-def train_and_score(weights: dict, path: str) -> dict:
-    env = os.environ | {"DUME_REWARD": json.dumps(weights)}
-    subprocess.run(
-        [sys.executable, "-m", "dume.train.ppo", path],
-        env=env, check=True, stdout=subprocess.DEVNULL,
-    )
-    return score(path, VALIDATION_SEEDS)
+def average(results: list) -> dict:
+    return {key: round(float(np.mean([result[key] for result in results])), 3) for key in RATES}
 
 
 def score(path: str, seeds: range) -> dict:
     model = PPO.load(path, device="cpu")
     return evaluate(lambda observation: model.predict(observation, deterministic=True)[0], seeds)
+
+
+def train_and_score(weights: dict, prefix: str) -> dict:
+    env = os.environ | {"DUME_REWARD": json.dumps(weights)}
+    results = []
+    for seed in TRAINING_SEEDS:
+        path = f"{prefix}_seed{seed}"
+        subprocess.run(
+            [sys.executable, "-m", "dume.train.ppo", path, str(STEPS), str(seed)],
+            env=env, check=True, stdout=subprocess.DEVNULL,
+        )
+        results.append(score(path, VALIDATION_SEEDS))
+        print(f"  seed {seed}: success {results[-1]['success_rate']}", flush=True)
+    return average(results) | {"each": [result["success_rate"] for result in results]}
+
+
+def final_score(prefix: str) -> dict:
+    return average([score(f"{prefix}_seed{seed}", FINAL_SEEDS) for seed in TRAINING_SEEDS])
 
 
 def parse(reply: str, name: str, weights: dict) -> dict | None:
@@ -109,10 +128,12 @@ def propose(llm, tokenizer, name: str, weights: dict, result: dict, history: lis
 
 def main() -> None:
     llm, tokenizer = load(MODEL)
-    best_path = "outputs/agent_round_0"
+    folder = f"outputs/agent_{time.strftime('%Y%m%d_%H%M')}"
+    os.makedirs(folder, exist_ok=True)
+    start_prefix = best_prefix = f"{folder}/round_0"
     best = dict(DEFAULTS)
     print("round 0: training", flush=True)
-    result = train_and_score(best, best_path)
+    result = train_and_score(best, best_prefix)
     print("round 0", result, flush=True)
     history = []
     names = list(BOUNDS)
@@ -125,8 +146,8 @@ def main() -> None:
             continue
 
         print(f"round {round_number}: training {name}={proposal[name]}", flush=True)
-        path = f"outputs/agent_round_{round_number}"
-        candidate = train_and_score(proposal, path)
+        prefix = f"{folder}/round_{round_number}"
+        candidate = train_and_score(proposal, prefix)
         kept = candidate["success_rate"] > result["success_rate"]
         print(f"round {round_number}", candidate, "kept" if kept else "rejected", flush=True)
         entry = {
@@ -137,14 +158,15 @@ def main() -> None:
             "kept": kept,
         }
         history.append(entry)
-        with open("outputs/agent_log.jsonl", "a") as log:
+        with open(f"{folder}/log.jsonl", "a") as log:
             log.write(json.dumps(entry) + "\n")
 
         if kept:
-            best, result, best_path = proposal, candidate, path
+            best, result, best_prefix = proposal, candidate, prefix
 
-    print("best model", best_path, best)
-    print("final exam", score(best_path, TEST_SEEDS))
+    print("best models", best_prefix, best)
+    print("final exam, starting reward", final_score(start_prefix))
+    print("final exam, best reward", final_score(best_prefix))
 
 
 if __name__ == "__main__":

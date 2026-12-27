@@ -31,7 +31,29 @@ uv run python -m dume.train.compare
 uv run mjpython -m dume.train.watch outputs/ppo_moving
 ```
 
-### Policy results
+### Latest result
+
+Agent loop with 1M training steps, 3 seeds per reward and 5 rounds. Final test on 200 new runs, averaged over the 3 seeds.
+
+| Reward | Success | Hit | Timeout |
+|---|---|---|---|
+| Starting | 88.2% | 6.8% | 5.0% |
+| Agent's pick (`time_penalty` 0.015) | 91.5% | 6.0% | 2.3% |
+
+A gain of 3.3 points is smaller than the difference between training seeds, so it is not a confirmed improvement. The big gain came from training longer.
+
+| Reward tried (100 validation runs) | Mean success | Verdict |
+|---|---|---|
+| Starting reward | 90.3% | baseline |
+| `time_penalty` 0.015 | 90.7% | kept |
+| + `reach_bonus` 15 | 89.3% | rejected |
+| + `hit_penalty` 15 | 88.3% | rejected |
+| + `near_penalty` 0.1 | 88.0% | rejected |
+| + `turn_penalty` 0.02 | 90.3% | rejected |
+
+Rows marked `+` are changes on top of `time_penalty` 0.015.
+
+### Earlier policy results
 
 50 fixed test runs, 500k training steps, one training seed.
 
@@ -45,7 +67,7 @@ uv run mjpython -m dume.train.watch outputs/ppo_moving
 
 The 94% did not hold up as a reward improvement. See the 3-seed check below.
 
-### Agent loop
+### Earlier agent loop
 
 100 validation runs, 500k training steps, one training seed per reward.
 
