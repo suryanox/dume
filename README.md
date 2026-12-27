@@ -5,6 +5,8 @@ Experiments in training a simulated humanoid, built with MuJoCo, PPO and a local
 
 The robot could already walk. I wanted it to reach a target while avoiding three obstacles, and then see if a language model could make it better at that by changing how it is scored.
 
+![Experiment](exp1.gif)
+
 ### What I built
 
 - A task in MuJoCo: walk to a target within 20 seconds without touching the obstacles. The obstacles are circles on the floor.
