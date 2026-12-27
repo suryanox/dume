@@ -21,7 +21,7 @@ A **seed** fixes the randomness in a training run. Same settings with a differen
 2. **First win.** The loop raised the bonus for reaching the target, and success went from 82% to 94%.
 3. **It did not hold.** I trained both rewards with 3 seeds. The new one averaged 59% and the old one 63%. The 94% was mostly luck.
 4. **Training longer helped.** With 1M steps instead of 500k, the average went from 63% to 86.5%.
-5. **Loop again**, with 1M steps and 3 seeds per change. Its pick scored 91.5% against 88.2% for the original reward. That gap is smaller than the gap between seeds, so I don't count it.
+5. **Agentic loop again**, with 1M steps and 3 seeds per change. The agent's pick scored 91.5% against 88.2% for the original reward. That gap is smaller than the gap between seeds, so I don't count it.
 
 The agent did not find a better reward. The real gain came from more training, and testing with several seeds is what showed it.
 

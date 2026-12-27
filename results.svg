@@ -14,7 +14,7 @@
 <g text-anchor="middle" font-weight="bold">
 <text x="200" y="66">First tries (50 runs, 1 seed)</text>
 <text x="518" y="66">3-seed check (200 runs)</text>
-<text x="815" y="66">Loop again (200 new runs)</text>
+<text x="815" y="66">Agentic loop, rerun (200 new runs)</text>
 </g>
 
 <rect x="80" y="321.2" width="70" height="108.8" fill="#9aa0a6"/>
@@ -53,12 +53,12 @@
 <text x="815" y="115">gap too small to count</text>
 <text x="115" y="450">Hand-written</text><text x="115" y="466">rule</text>
 <text x="200" y="450">PPO</text><text x="200" y="466">500k steps</text>
-<text x="285" y="450">Loop's pick</text><text x="285" y="466">500k steps</text>
+<text x="285" y="450">Agent's pick</text><text x="285" y="466">500k steps</text>
 <text x="430" y="450">Original</text><text x="430" y="466">500k steps</text>
-<text x="525" y="450">Loop's pick</text><text x="525" y="466">500k steps</text>
+<text x="525" y="450">Agent's pick</text><text x="525" y="466">500k steps</text>
 <text x="620" y="450">Original</text><text x="620" y="466">1M steps</text>
 <text x="765" y="450">Original</text><text x="765" y="466">1M steps</text>
-<text x="860" y="450">Loop's pick</text><text x="860" y="466">1M steps</text>
+<text x="860" y="450">Agent's pick</text><text x="860" y="466">1M steps</text>
 </g>
 
 <rect x="100" y="495" width="14" height="14" fill="#9aa0a6"/><text x="120" y="507">Hand-written rule</text>
