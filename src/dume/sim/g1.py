@@ -25,3 +25,9 @@ class Walker:
             mujoco.mj_step(self.model, self.data)
         self.time += self.SUBSTEPS * self.TIMESTEP
         self.target = self.policy.target_pose(qpos, qvel, velocity, self.time)
+
+    def reset(self) -> None:
+        mujoco.mj_resetData(self.model, self.data)
+        self.policy.action = np.zeros(12, dtype=np.float32)
+        self.target = self.policy.DEFAULT_POSE.copy()
+        self.time = 0.0
